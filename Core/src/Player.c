@@ -16,10 +16,10 @@ playerStruct_t* playerStruct_new(BulletManager_t* bulletManager,UIScreen_t* UI_S
     player->bulletManagerRef = bulletManager;
 
     player->nextFrameTimer = 1.0f; //animation for the player
-    player->playerPixelWidth = 60;
-    player->playerPixelHeight = 60;
+    player->playerPixelWidth = 63;
+    player->playerPixelHeight = 66;
     player->currentFrame = 0;
-    player->speed = 10.0f;
+    player->speed = 7.0f;
     //invincibility after getting hit
     player->invisibilyFrames = 120.0f;
     player->isHit = false;
@@ -64,7 +64,7 @@ void UpdatePlayer(playerStruct_t* playerSprite)
         if (playerSprite->position.x < 0) playerSprite->position.x = 0;
         if (playerSprite->position.x > GetScreenWidth() - 50) playerSprite->position.x = GetScreenWidth() - 50;
         if (playerSprite->position.y < 0) playerSprite->position.y = 0;
-        if (playerSprite->position.y + playerSprite->playerPixelHeight > GetScreenHeight() - playerSprite->UI_ScreenRef->height) playerSprite->position.y = GetScreenHeight() - playerSprite->UI_ScreenRef->height - 50;
+        if (playerSprite->position.y + playerSprite->playerPixelHeight > GetScreenHeight() - playerSprite->UI_ScreenRef->height + 10) playerSprite->position.y = GetScreenHeight() - playerSprite->UI_ScreenRef->height - 50;
         //Shoot
         playerSprite->shootCooldown -= GetFrameTime();
         if (IsKeyDown(KEY_SPACE) && playerSprite->shootCooldown<=0)
@@ -77,7 +77,7 @@ void UpdatePlayer(playerStruct_t* playerSprite)
 
 void DrawPlayer(playerStruct_t* playerSprite,Texture2D spritesheet)
 {
-    Rectangle source_player = (Rectangle){301, 103 + (playerSprite[0].playerPixelHeight*playerSprite->currentFrame+10), playerSprite[0].playerPixelWidth, playerSprite[0].playerPixelHeight};
+    Rectangle source_player = (Rectangle){301, 103 + ((playerSprite[0].playerPixelHeight)*playerSprite->currentFrame), playerSprite[0].playerPixelWidth, playerSprite[0].playerPixelHeight-1};
     Rectangle dest_player = (Rectangle){playerSprite[0].position.x,playerSprite[0].position.y, playerSprite[0].playerPixelWidth*0.7f,playerSprite[0].playerPixelHeight*0.7f};  //(float)GetScreenWidth(), (float)GetScreenHeight()
     Vector2 orig_player = (Vector2){0};
 

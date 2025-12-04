@@ -41,7 +41,7 @@ void PopulateSeaSpriteManagerArray(seaStructManager_t* seaSpriteManager);
 
 void DrawSeaSpriteManager(seaStructManager_t* seaSpriteManager, Texture2D spritesheet);
 
-void UpdateSeaSpriteManager(seaStructManager_t* seaSpriteManager);
+void UpdateSeaSpriteManager(seaStructManager_t* seaSpriteManager,float time);
 
 void FreeSeaSpriteManager(seaStructManager_t* seaSpriteManager);
 

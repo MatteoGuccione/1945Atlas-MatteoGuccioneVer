@@ -9,8 +9,8 @@ Bullet_t* Bullet_new()
     bullet->screenWidth = GetScreenWidth();
     bullet->screenHeight = GetScreenHeight();
 
-    bullet->bulletPixelWidth = 33; //Width of the pixel in the atlas
-    bullet->bulletPixelHeight = 33;//Height of the pixel in the atlas
+    bullet->bulletPixelWidth = 32; //Width of the pixel in the atlas
+    bullet->bulletPixelHeight = 32;//Height of the pixel in the atlas
 
     bullet->enemyBulletDirection = (Vector2){0, 0};
 

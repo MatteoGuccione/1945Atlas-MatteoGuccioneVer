@@ -109,6 +109,7 @@ void EnemyOnCollision(enemySprite_t* enemySprite, char type)
     switch (type)
     {
         case 'P':
+            enemySprite->CorrectSpriteFrame = 0;
             enemySprite->isActive = false;
             enemySprite->isDead = true;
             break;
@@ -116,10 +117,9 @@ void EnemyOnCollision(enemySprite_t* enemySprite, char type)
             enemySprite->CorrectSpriteFrame = 0;
             enemySprite->isDead = true;
             enemySprite->isActive = false;
+            enemySprite->UI_ScreenRef->score += 10;
             break;
     }
-    //Update the score
-    enemySprite->UI_ScreenRef->score += 10;
 }
 
 Vector2 GetRandomDirection(enemySprite_t* enemySprite) 

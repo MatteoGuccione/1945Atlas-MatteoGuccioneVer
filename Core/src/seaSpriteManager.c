@@ -129,12 +129,12 @@ void DrawSeaSpriteManager(seaStructManager_t* seaStructManager, Texture2D sprite
     
 }
 
-void UpdateSeaSpriteManager(seaStructManager_t* seaStructManager)
+void UpdateSeaSpriteManager(seaStructManager_t* seaStructManager, float deltaTime)
 {
     seaStructManager->isFirst = true;
     for (int i = 0 ; i < seaStructManager->count; i ++)
     {
-        seaStructManager->seaSprites[i]->position.y += seaStructManager->seaPixelHeight * seaStructManager->deltatime;
+        seaStructManager->seaSprites[i]->position.y += seaStructManager->seaPixelHeight * deltaTime;
         //If they reach the bottom of the screen they are sent back to the very top (offscreen)
         if (seaStructManager->seaSprites[i]->position.y > GetScreenHeight()) 
         {
@@ -153,7 +153,7 @@ void UpdateSeaSpriteManager(seaStructManager_t* seaStructManager)
         }
     }
     
-    seaStructManager->next_Island_Timer += seaStructManager->deltatime;
+    seaStructManager->next_Island_Timer += deltaTime;
     //Next island spawn
     if (seaStructManager->next_Island_Timer > 7)
     {

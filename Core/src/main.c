@@ -70,7 +70,7 @@ int main(void)
         time += delta_time;
         unsigned char r = (unsigned char) ((sin(time) * 0.5f + 0.5f) * 255);
 
-        UpdateSeaSpriteManager(seaStructManager);
+        UpdateSeaSpriteManager(seaStructManager,delta_time);
 
         UpdatePlayer(playerSprite);
 
